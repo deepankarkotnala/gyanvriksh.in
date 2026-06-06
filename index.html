@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Gyanvriksh School | Modern Minds, Traditional Hearts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── BASE & VARIABLES ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* Brand Colors Refined */
+  --green: #244c35; 
+  --green-light: #eef5f1;
+  --gold: #b8972a;
+  --gold-light: #fbf7ec;
+  
+  /* UI Colors */
+  --bg: #f8f9fa;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --text-light: #9ca3af;
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 8px 32px 0 rgba(36, 76, 53, 0.05);
+  --glass-blur: blur(16px);
+  
+  /* Utilities */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body { 
+  font-family: 'Plus Jakarta Sans', sans-serif; 
+  background: var(--bg); 
+  color: var(--text-main); 
+  line-height: 1.6; 
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── AMBIENT BACKGROUND BLOBS (For Glass Effect) ── */
+.ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); pointer-events: none; }
+.blob-1 { position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(36,76,53,0.06) 0%, transparent 60%); border-radius: 50%; animation: float 20s ease-in-out infinite alternate; }
+.blob-2 { position: absolute; bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(184,151,42,0.06) 0%, transparent 60%); border-radius: 50%; animation: float 25s ease-in-out infinite alternate-reverse; }
+@keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(5%, 10%) scale(1.1); } }
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.1; color: var(--text-main); }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+.tag { font-size: 0.75rem; font-weight: 700; color: var(--green); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; display: inline-block; }
+.stit { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1rem; }
+.ssub { color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 3rem; }
+.tc { text-align: center; } .tc .ssub { margin-inline: auto; }
+
+/* ── UI COMPONENTS ── */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 6rem 0; }
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-md);
+}
+
+.card {
+  padding: 2rem;
+  transition: var(--transition);
+  height: 100%;
+}
+.card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.85); box-shadow: 0 12px 40px 0 rgba(36, 76, 53, 0.08); }
+.ci { width: 50px; height: 50px; background: var(--green-light); color: var(--green); border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+.card h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+.card p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 100px; font-size: 0.95rem; font-weight: 600; transition: var(--transition); border: none; cursor: pointer; }
+.btn-primary { background: var(--green); color: white; box-shadow: 0 4px 14px rgba(36, 76, 53, 0.25); }
+.btn-primary:hover { background: #1a3827; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(36, 76, 53, 0.3); }
+.btn-glass { background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.8); color: var(--text-main); }
+.btn-glass:hover { background: white; transform: translateY(-2px); }
+
+/* Grids */
+.g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+/* ── NAVIGATION ── */
+nav { position: fixed; top: 1rem; left: 1.5rem; right: 1.5rem; z-index: 100; transition: var(--transition); }
+.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 70px; padding: 0 1.5rem; border-radius: 100px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; color: var(--green); }
+.brand-icon { width: 36px; height: 36px; background: var(--green); border-radius: 50%; display: grid; place-items: center; }
+.brand-icon svg { width: 18px; height: 18px; fill: white; }
+.nav-links { display: flex; gap: 0.5rem; list-style: none; }
+.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); padding: 8px 16px; border-radius: 100px; transition: var(--transition); }
+.nav-links a:hover, .nav-links a.on { color: var(--green); background: rgba(36, 76, 53, 0.08); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 5px; z-index: 101; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text-main); transition: var(--transition); border-radius: 2px; }
+
+/* Mobile Menu */
+.mobile-menu { position: fixed; inset: 0; background: rgba(248, 249, 250, 0.95); backdrop-filter: blur(20px); z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 100px; padding-bottom: 2rem; gap: 1.5rem; opacity: 0; pointer-events: none; transition: var(--transition); overflow-y: auto; }
+.mobile-menu.open { opacity: 1; pointer-events: auto; }
+.mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--text-main); font-weight: 600; flex-shrink: 0; }
+.mobile-menu a.on { color: var(--green); }
+
+/* ── PAGES (SPA ROUTING) ── */
+.page { display: none; opacity: 0; transition: opacity 0.4s ease; padding-top: 100px; min-height: 100vh; }
+.page.on { display: block; opacity: 1; }
+
+/* Scroll Animation Classes */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ── HOME SECTION ── */
+.hero { min-height: 80vh; display: flex; align-items: center; }
+.hero-content { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: var(--gold-light); border: 1px solid rgba(184,151,42,0.2); border-radius: 100px; color: var(--gold); font-size: 0.8rem; font-weight: 700; margin-bottom: 1.5rem; }
+.hero h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+.hero h1 em { color: var(--green); font-style: italic; }
+.hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 500px; }
+.h-acts { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.stat-box { text-align: center; padding: 2rem 1rem; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--green); line-height: 1; }
+.stat-lbl { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-top: 0.5rem; }
+.quote-card { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: flex-start; background: var(--green); color: white; padding: 1.5rem; border-radius: var(--radius-md); }
+.quote-av { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: grid; place-items: center; font-family: serif; font-weight: bold; flex-shrink: 0; }
+.quote-card p { font-size: 0.9rem; font-style: italic; color: rgba(255,255,255,0.9); margin-bottom: 0.5rem; }
+.quote-card cite { font-size: 0.8rem; color: var(--gold); font-style: normal; font-weight: 600; }
+
+/* ── ABOUT SECTION ── */
+.pg-header { text-align: center; padding: 4rem 0 2rem; }
+.pg-header h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+.about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start; }
+.story-text { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.fquote { border-left: 3px solid var(--gold); padding: 1.5rem 2rem; background: var(--gold-light); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 2rem 0; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: var(--green); line-height: 1.5; }
+.vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.vi { display: flex; gap: 12px; padding: 1rem; }
+.vd { width: 8px; height: 8px; background: var(--green); border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+.phil-box { background: var(--green); color: white; padding: 3rem; }
+.phil-box h3 { color: white; font-size: 2rem; margin-bottom: 1rem; }
+.phil-box p { color: rgba(255,255,255,0.85); margin-bottom: 1rem; }
+
+/* ── ACADEMICS SECTION ── */
+.nep-banner { display: flex; gap: 1.5rem; padding: 2rem; background: var(--green-light); border-radius: var(--radius-md); margin-bottom: 2rem; }
+.nep-banner.gold { background: var(--gold-light); }
+.nepi { font-size: 2.5rem; }
+.tabs { display: flex; gap: 0.5rem; background: rgba(255,255,255,0.4); padding: 0.5rem; border-radius: 100px; margin-bottom: 3rem; border: 1px solid var(--glass-border); overflow-x: auto; }
+.tab { flex: 1; text-align: center; padding: 1rem 1.5rem; border-radius: 100px; cursor: pointer; font-weight: 600; font-size: 0.95rem; color: var(--text-muted); transition: var(--transition); white-space: nowrap; }
+.tab.on { background: var(--green); color: white; box-shadow: 0 4px 12px rgba(36, 76, 53, 0.2); }
+.tab-content { display: none; }
+.tab-content.on { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── ACTIVITIES SECTION ── */
+.feat-act { background: var(--green); color: white; padding: 4rem; border-radius: var(--radius-lg); position: relative; overflow: hidden; margin-bottom: 2rem; }
+.feat-act h2 { color: white; font-size: 2.5rem; margin-bottom: 1rem; }
+.feat-act p { max-width: 500px; color: rgba(255,255,255,0.85); font-size: 1.1rem; }
+.feat-ico { position: absolute; right: -20px; bottom: -40px; font-size: 12rem; opacity: 0.1; }
+.pill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+.act-pill { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+.act-pill .em { font-size: 2rem; }
+.act-pill span { font-size: 0.9rem; font-weight: 600; }
+
+/* ── ADMISSIONS SECTION ── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(36, 76, 53, 0.1); }
+.t-item { position: relative; margin-bottom: 3rem; }
+.t-num { position: absolute; left: -2.9rem; top: 0; width: 30px; height: 30px; background: var(--green); color: white; border-radius: 50%; display: grid; place-items: center; font-weight: bold; font-family: serif; border: 4px solid var(--bg); }
+.t-item h4 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.t-item ul { padding-left: 1.2rem; margin-top: 0.5rem; color: var(--text-muted); }
+.fee-card { border: 2px dashed var(--gold); background: var(--gold-light); text-align: center; padding: 4rem 2rem; border-radius: var(--radius-lg); }
+
+/* ── CONTACT SECTION ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.c-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+.c-ico { width: 50px; height: 50px; background: var(--green-light); color: var(--green); border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0; }
+.form-input { width: 100%; padding: 1rem 1.5rem; background: rgba(255,255,255,0.5); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); font-family: inherit; margin-bottom: 1rem; outline: none; transition: var(--transition); }
+.form-input:focus { border-color: var(--green); background: white; }
+
+/* ── DISCLOSURE TABLE ── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-md); margin-bottom: 3rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+th { background: var(--green); color: white; padding: 1rem 1.5rem; font-weight: 500; }
+td { padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); color: var(--text-muted); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.5); }
+td a { color: var(--green); font-weight: 600; text-decoration: underline; }
+
+/* ── FOOTER ── */
+footer { padding: 4rem 0 2rem; border-top: 1px solid rgba(0,0,0,0.05); margin-top: 4rem; }
+.f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+.f-grid h6 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 1.5rem; }
+.f-grid ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.f-grid a { color: var(--text-muted); font-size: 0.9rem; transition: var(--transition); }
+.f-grid a:hover { color: var(--green); }
+.f-bot { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-light); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 992px) {
+  .hero-content, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .g3, .g4 { grid-template-columns: repeat(2, 1fr); }
+  .f-grid { grid-template-columns: 1fr 1fr; }
+  .hero { min-height: auto; padding-top: 4rem; }
+  .hero h1 { text-align: center; }
+  .hero p { text-align: center; margin-inline: auto; }
+  .h-acts { justify-content: center; }
+  .hero-stats { margin-top: 2rem; }
+}
+
+@media (max-width: 768px) {
+  nav { top: 0.5rem; left: 0.5rem; right: 0.5rem; }
+  .nav-inner { height: 60px; padding: 0 1rem; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .f-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .f-bot { flex-direction: column; gap: 1rem; text-align: center; }
+  .tabs { flex-direction: column; border-radius: var(--radius-sm); }
+  .tab { border-radius: var(--radius-sm); }
+  .feat-act { padding: 2rem; }
+  .feat-ico { display: none; }
+}
+
+/* Hamburger Animation */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+</style>
+</head>
+<body>
+
+<!-- Ambient Background for Glassmorphism -->
+<div class="ambient-bg">
+  <div class="blob-1"></div>
+  <div class="blob-2"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="glass" id="navbar">
+  <div class="nav-inner">
+    <div class="brand" onclick="go('home')" style="cursor:pointer;">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 6 4 10.5c0 4.8 3.6 7.2 6 9.5l2 2 2-2c2.4-2.3 6-4.7 6-9.5C20 6 16.4 2 12 2zm0 11a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
+      <span class="serif">Gyanvriksh</span>
+    </div>
+    <ul class="nav-links">
+      <li><a id="n-home" class="on" onclick="go('home')">Home</a></li>
+      <li><a id="n-about" onclick="go('about')">About</a></li>
+      <li><a id="n-academics" onclick="go('academics')">Academics</a></li>
+      <li><a id="n-activities" onclick="go('activities')">Activities</a></li>
+      <li><a id="n-admissions" onclick="go('admissions')">Admissions</a></li>
+      <li><a id="n-contact" onclick="go('contact')">Contact</a></li>
+    </ul>
+    <button class="btn btn-primary nav-cta" onclick="go('admissions')">Apply Now</button>
+    <button class="hamburger" id="hbtn" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mmen">
+  <a id="mn-home" class="on" onclick="go('home');toggleMenu()">Home</a>
+  <a id="mn-about" onclick="go('about');toggleMenu()">About Us</a>
+  <a id="mn-academics" onclick="go('academics');toggleMenu()">Academics</a>
+  <a id="mn-activities" onclick="go('activities');toggleMenu()">Activities</a>
+  <a id="mn-admissions" onclick="go('admissions');toggleMenu()">Admissions</a>
+  <a id="mn-contact" onclick="go('contact');toggleMenu()">Contact</a>
+  <a id="mn-disclosure" onclick="go('disclosure');toggleMenu()" style="font-size:1.5rem; color:var(--text-muted); margin-top:2rem; font-family:'Plus Jakarta Sans', sans-serif;">Mandatory Disclosure</a>
+</div>
+
+
+<!-- ══════════════════════ HOME ══════════════════════ -->
+<div class="page on" id="pg-home">
+  <section class="hero reveal">
+    <div class="wrap hero-content">
+      <div>
+        <div class="badge">Admissions Open 2026-27</div>
+        <h1>Modern Minds.<br/><em>Traditional</em> Hearts.</h1>
+        <p>The best school in Kotdwar. A perfect blend of modern CBSE education, critical thinking, and deeply rooted Indian values. Now accepting Playgroup to Class VIII.</p>
+        <div class="h-acts">
+          <button class="btn btn-primary" onclick="go('admissions')">Admissions Open</button>
+          <button class="btn btn-glass" onclick="go('about')">Explore Campus</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="glass stat-box">
+          <div class="stat-num">500+</div>
+          <div class="stat-lbl">Happy Students</div>
+        </div>
+        <div class="glass stat-box">
+          <div class="stat-num">30+</div>
+          <div class="stat-lbl">Expert Educators</div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-av">JY</div>
+          <div>
+            <p>"We create a school where students don't just learn to count, but learn what counts."</p>
+            <cite>— Mrs. Jyotsana, Principal</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap tc">
+      <div class="tag">Foundation for the future</div>
+      <h2 class="stit">Bridging Tradition & Modernity</h2>
+      <p class="ssub">By integrating the CBSE curriculum with our unique 'Panch Parivartan' values, we ensure your child grows into a confident, technologically capable, and socially responsible leader.</p>
+      
+      <div class="g3 text-left">
+        <div class="glass card">
+          <div class="ci">📚</div>
+          <h3>Academic Excellence</h3>
+          <p>Concept-driven learning ensuring mastery from Class I to VIII.</p>
+        </div>
+        <div class="glass card">
+          <div class="ci">🔬</div>
+          <h3>Modern Labs</h3>
+          <p>State-of-the-art Composite Science Lab & Computer Center.</p>
+        </div>
+        <div class="glass card">
+          <div class="ci">🌿</div>
+          <h3>Panch Parivartan</h3>
+          <p>Instilling values of discipline, nature respect, and Indian culture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:0;">
+    <div class="wrap tc">
+      <div class="tag">Academics & Co-Curricular</div>
+      <h2 class="stit">Holistic Development</h2>
+      <div class="g4 text-left" style="margin-top:3rem;">
+        <div class="glass card"><div class="ci">💻</div><h3>Digital Skills</h3><p>Computer science from day one.</p></div>
+        <div class="glass card"><div class="ci">🎨</div><h3>Fine Arts</h3><p>Music, Dance, and Painting.</p></div>
+        <div class="glass card"><div class="ci">🧮</div><h3>Vedic Math</h3><p>Speed and logical reasoning.</p></div>
+        <div class="glass card"><div class="ci">🧘</div><h3>Sports & Yoga</h3><p>Physical and mental fortitude.</p></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /home -->
+
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<div class="page" id="pg-about">
+  <div class="wrap pg-header reveal">
+    <div class="badge">Est. 2018</div>
+    <h1>Our Story</h1>
+    <p class="ssub tc">Nestled in the serene foothills of Kotdwar, Gyanvriksh School is a center for holistic growth, evolving from a foundation school to a full Senior School.</p>
+  </div>
+
+  <section class="reveal" style="padding-top:0;">
+    <div class="wrap about-grid">
+      <div>
+        <p class="story-text">We believe education should not be limited to textbooks. Through our unique <strong>'Panch Parivartan'</strong> philosophy, we instill values of discipline, environmental awareness, and social responsibility.</p>
+        
+        <div class="fquote">
+          "Education is the most powerful tool to change the world. At Gyanvriksh, we nurture not just academic excellence, but moral character."
+        </div>
+
+        <div class="tag" style="margin-top:3rem;">Our Core Values</div>
+        <div class="vgrid">
+          <div class="glass vi"><div class="vd"></div><div><strong class="serif">Integrity</strong><p style="font-size:0.85rem; color:var(--text-muted)">Doing the right thing always.</p></div></div>
+          <div class="glass vi"><div class="vd"></div><div><strong class="serif">Scientific Temper</strong><p style="font-size:0.85rem; color:var(--text-muted)">Encouraging curiosity.</p></div></div>
+          <div class="glass vi"><div class="vd"></div><div><strong class="serif">Sanskar</strong><p style="font-size:0.85rem; color:var(--text-muted)">Honoring our culture.</p></div></div>
+          <div class="glass vi"><div class="vd"></div><div><strong class="serif">Seva</strong><p style="font-size:0.85rem; color:var(--text-muted)">Responsibility to society.</p></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="glass phil-box border-radius-lg">
+          <div class="tag" style="color:rgba(255,255,255,0.7)">Philosophy</div>
+          <h3>Roots & Wings</h3>
+          <p>"Every child is a unique seed. We provide the fertile soil of opportunity and the water of knowledge."</p>
+          <p>We recognize that in a rapidly changing world, technology is essential, but character is permanent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /about -->
+
+
+<!-- ══════════════════════ ACADEMICS ══════════════════════ -->
+<div class="page" id="pg-academics">
+  <div class="wrap pg-header reveal">
+    <div class="badge">CBSE · NEP 2020</div>
+    <h1>Academic Excellence</h1>
+    <p class="ssub tc">A seamless journey from Foundational Literacy to Scientific Mastery.</p>
+  </div>
+
+  <section class="reveal" style="padding-top:0;">
+    <div class="wrap">
+      <div class="feat-act glass" style="background: linear-gradient(to right, rgba(36, 76, 53, 0.95), rgba(36, 76, 53, 0.6)), url('https://images.unsplash.com/photo-1526685816390-e51cde651dc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+        <div class="feat-ico">⚽</div>
+        <h2>Sports & Yoga</h2>
+        <p>A healthy body houses a sharp mind. We integrate Vedic Yoga for concentration and organized sports like Badminton, Kho-Kho, and Athletics to teach discipline and team spirit.</p>
+      </div>
+
+      <div class="tag" style="margin-top:2rem;">All Clubs</div>
+      <div class="pill-grid">
+        <div class="glass act-pill"><span class="em">🥋</span><span>Karate</span></div>
+        <div class="glass act-pill"><span class="em">🏸</span><span>Badminton</span></div>
+        <div class="glass act-pill"><span class="em">🧘</span><span>Vedic Yoga</span></div>
+        <div class="glass act-pill"><span class="em">🎶</span><span>Classical Music</span></div>
+        <div class="glass act-pill"><span class="em">🗣️</span><span>Debate</span></div>
+        <div class="glass act-pill"><span class="em">🌱</span><span>Eco Club</span></div>
+        <div class="glass act-pill"><span class="em">🔭</span><span>Science Club</span></div>
+        <div class="glass act-pill"><span class="em">🖼️</span><span>Art & Craft</span></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /activities -->
+
+
+<!-- ══════════════════════ ADMISSIONS ══════════════════════ -->
+<div class="page" id="pg-admissions">
+  <div class="wrap pg-header reveal">
+    <div class="badge">Session 2026-27</div>
+    <h1>Admissions Open</h1>
+    <p class="ssub tc">Simple, transparent, and parent-friendly. Join the Gyanvriksh family.</p>
+  </div>
+
+  <section class="reveal" style="padding-top:0;">
+    <div class="wrap g2">
+      <div>
+        <h2 class="stit" style="font-size:2rem;">The Process</h2>
+        <div class="timeline" style="margin-top:3rem;">
+          <div class="t-item glass card" style="padding:1.5rem 1.5rem 1.5rem 2.5rem; margin-left:1.5rem;">
+            <div class="t-num">1</div>
+            <h4 class="serif">Registration</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted)">Visit our campus or fill out the online inquiry form.</p>
+          </div>
+          <div class="t-item glass card" style="padding:1.5rem 1.5rem 1.5rem 2.5rem; margin-left:1.5rem;">
+            <div class="t-num">2</div>
+            <h4 class="serif">Interaction</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted)">A friendly interaction or basic written assessment.</p>
+          </div>
+          <div class="t-item glass card" style="padding:1.5rem 1.5rem 1.5rem 2.5rem; margin-left:1.5rem;">
+            <div class="t-num">3</div>
+            <h4 class="serif">Documentation</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted)">Submit required docs and complete fee formalities.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; justify-content: flex-start; gap: 2rem;">
+        <div class="glass card" style="height: auto;">
+          <h3 class="serif">📋 Documents Required</h3>
+          <ul style="padding-left:1.2rem; margin-top:1rem; color:var(--text-muted); font-size:0.9rem; line-height:2;">
+            <li>Birth Certificate (Copy)</li>
+            <li>Aadhar Card (Child & Parents)</li>
+            <li>Passport Size Photos (3 Child, 2 Parents)</li>
+            <li>Transfer Certificate & Report Card (Class II+)</li>
+          </ul>
+        </div>
+        <div class="glass fee-card">
+          <h3 class="serif" style="color:var(--gold); font-size:2rem; margin-bottom:1rem;">Fee Structure</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:2rem;">Premium education at an affordable, transparent fee structure. Visit office for details.</p>
+          <button class="btn btn-primary" onclick="go('contact')">Contact Office</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /admissions -->
+
+
+<!-- ══════════════════════ CONTACT ══════════════════════ -->
+<div class="page" id="pg-contact">
+  <div class="wrap pg-header reveal">
+    <div class="badge">Get In Touch</div>
+    <h1>Contact Us</h1>
+    <p class="ssub tc">Have questions about Admissions? We are here to assist you.</p>
+  </div>
+
+  <section class="reveal" style="padding-top:0;">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="glass card">
+          <h2 class="serif" style="font-size:2rem; margin-bottom:2rem;">Reach Us</h2>
+          
+          <div class="c-item">
+            <div class="c-ico">📍</div>
+            <div><strong class="serif" style="font-size:1.2rem;">Address</strong><p style="color:var(--text-muted); font-size:0.9rem;">Padampur Sukhro, Kotdwar, UK - 246149</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-ico">📞</div>
+            <div><strong class="serif" style="font-size:1.2rem;">Phone</strong><p style="color:var(--text-muted); font-size:0.9rem;"><a href="tel:+918006002555">+91 800-600-2555</a><br/>8:00 AM – 4:00 PM</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-ico">✉️</div>
+            <div><strong class="serif" style="font-size:1.2rem;">Email</strong><p style="color:var(--text-muted); font-size:0.9rem;"><a href="mailto:schooladmin@gyanvriksh.in">schooladmin@gyanvriksh.in</a></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="glass card">
+          <h3 class="serif" style="font-size:1.8rem; margin-bottom:1.5rem;">Send a Message</h3>
+          <input type="text" class="form-input glass" placeholder="Parent's Name">
+          <input type="tel" class="form-input glass" placeholder="Phone Number">
+          <select class="form-input glass" style="color:var(--text-muted)">
+            <option>Enquiring for...</option>
+            <option>Foundation (PG - KG)</option>
+            <option>Primary (I - V)</option>
+            <option>Middle (VI - VIII)</option>
+          </select>
+          <button class="btn btn-primary" style="width:100%; margin-top:1rem;" onclick="alert('Sent! Our admissions team will contact you shortly.')">Request Callback</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /contact -->
+
+
+<!-- ══════════════════════ DISCLOSURE ══════════════════════ -->
+<div class="page" id="pg-disclosure">
+  <div class="wrap pg-header reveal">
+    <div class="badge">CBSE Appendix IX</div>
+    <h1>Public Disclosure</h1>
+  </div>
+
+  <section class="reveal" style="padding-top:0;">
+    <div class="wrap">
+      <div class="glass table-wrap">
+        <table>
+          <thead><tr><th style="width:60px">Sl.</th><th>General Information</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Name of the School</td><td>Gyanvriksh</td></tr>
+            <tr><td>2</td><td>Affiliation No.</td><td>Not Applicable</td></tr>
+            <tr><td>3</td><td>Address</td><td>Gharat Road, Padampur Sukharo, Kotdwar, UK - 246149</td></tr>
+            <tr><td>4</td><td>Principal Name</td><td>Jyotsana Kukreti, M.Sc., B.Ed., MA Ed.</td></tr>
+            <tr><td>5</td><td>Email ID</td><td><a href="mailto:schooladmin@gyanvriksh.in">schooladmin@gyanvriksh.in</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="glass table-wrap">
+        <table>
+          <thead><tr><th style="width:60px">Sl.</th><th>Documents / Information</th><th>Links</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Copies of Affiliation/RTE</td><td><a href="#" onclick="return false;">View PDF</a></td></tr>
+            <tr><td>2</td><td>Society Registration (Abha Foundation)</td><td><a href="#" onclick="return false;">View PDF</a></td></tr>
+            <tr><td>3</td><td>Water, Health and Sanitation Certificates</td><td><a href="#" onclick="return false;">View PDF</a></td></tr>
+            <tr><td>4</td><td>NOC, Fire & Safety</td><td><span style="color:var(--text-light)">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div><!-- /disclosure -->
+
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer class="glass reveal" style="border-radius:var(--radius-lg) var(--radius-lg) 0 0; border:none; border-top:1px solid var(--glass-border);">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="brand" style="margin-bottom:1rem;">
+          <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 6 4 10.5c0 4.8 3.6 7.2 6 9.5l2 2 2-2c2.4-2.3 6-4.7 6-9.5C20 6 16.4 2 12 2zm0 11a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
+          <span class="serif">Gyanvriksh</span>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.9rem; max-width:300px;">Modern Minds. Traditional Hearts. Nurturing leaders from the foothills of Kotdwar. CBSE Affiliated | Est. 2018.</p>
+      </div>
+      <div>
+        <h6>Quick Links</h6>
+        <ul>
+          <li><a onclick="go('home')">Home</a></li>
+          <li><a onclick="go('about')">About Us</a></li>
+          <li><a onclick="go('academics')">Academics</a></li>
+          <li><a onclick="go('disclosure')">Mandatory Disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Contact</h6>
+        <ul>
+          <li><a href="tel:+918006002555">+91 800-600-2555</a></li>
+          <li><a href="mailto:schooladmin@gyanvriksh.in">schooladmin@gyanvriksh.in</a></li>
+          <li>Kotdwar, Uttarakhand</li>
+        </ul>
+      </div>
+      <div>
+        <h6>Socials</h6>
+        <ul>
+          <li><a href="https://www.facebook.com/gyanvriksh.uk" target="_blank">Facebook</a></li>
+          <li><a href="https://www.instagram.com/gyan.vriksh/" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Gyanvriksh School. Operated by Abha Foundation.</span>
+      <span>Designed for Speed & Beauty.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// SPA Routing
+const pages = ['home', 'about', 'academics', 'activities', 'admissions', 'contact', 'disclosure'];
+function go(id) {
+  pages.forEach(p => {
+    const el = document.getElementById('pg-' + p);
+    if(el) el.classList.toggle('on', p === id);
+    const n = document.getElementById('n-' + p);
+    if(n) n.classList.toggle('on', p === id);
+    const m = document.getElementById('mn-' + p);
+    if(m) m.classList.toggle('on', p === id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  triggerReveals(); // re-trigger animations on new page
+}
+
+// Mobile Menu Toggle
+function toggleMenu() {
+  const m = document.getElementById('mmen');
+  const b = document.getElementById('hbtn');
+  m.classList.toggle('open');
+  b.classList.toggle('open');
+}
+
+// Academics Tabs
+function setTab(idx) {
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('on', i === idx));
+  document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('on', i === idx));
+}
+
+// Intersection Observer for Scroll Animations
+const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('active');
+    observer.unobserve(entry.target); // Run once
+  });
+}, revealOptions);
+
+function triggerReveals() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.classList.remove('active'); // reset
+    setTimeout(() => revealOnScroll.observe(el), 100); // observe
+  });
+}
+
+// Init
+window.addEventListener('DOMContentLoaded', () => {
+  triggerReveals();
+});
+</script>
+
+</body>
+</html>
